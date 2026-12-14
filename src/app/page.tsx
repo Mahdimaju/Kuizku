@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TimelineProgress } from "@/components/TimelineProgress";
 import { CHOICE_LABELS, PUBLIC_QUESTIONS } from "@/lib/questions-public";
@@ -257,15 +256,6 @@ export default function PlayerPage() {
           </span>
         )}
       </header>
-
-      {quizState?.mode === "local-preview" && (
-        <div
-          role="status"
-          className="mb-4 rounded-lg border border-[#78716c] bg-[#f1ede4] px-3.5 py-2 text-xs font-medium text-[#57534e]"
-        >
-          Mode Pratinjau Lokal (Supabase belum terhubung). Data disimpan sementara di server lokal.
-        </div>
-      )}
 
       {sessionNotice && (
         <div
@@ -536,15 +526,6 @@ export default function PlayerPage() {
           </section>
         ) : null}
       </main>
-
-      <footer className="mt-8 border-t border-[#d6d0c4] pt-3 text-center text-xs text-[#57534e]">
-        <Link
-          href="/host"
-          className="inline-flex min-h-[44px] items-center px-2 font-medium underline underline-offset-4 hover:text-[#1c1917]"
-        >
-          Masuk Panel Presenter (/host)
-        </Link>
-      </footer>
     </div>
   );
 }

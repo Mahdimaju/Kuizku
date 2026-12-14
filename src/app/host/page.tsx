@@ -199,7 +199,7 @@ export default function HostPage() {
                 autoComplete="off"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                placeholder="Masukkan PIN (default lokal: 3311)"
+                placeholder="Masukkan PIN"
                 aria-describedby={errorMsg ? "pin-error" : undefined}
                 className="min-h-[48px] w-full rounded-lg border-2 border-[#78716c] bg-[#faf8f4] px-4 py-3 text-base text-[#1c1917] placeholder:text-[#57534e] focus:border-[#115e59] focus:bg-white"
               />
@@ -320,22 +320,6 @@ export default function HostPage() {
           </button>
         </nav>
       </header>
-
-      {(state.mode === "local-preview" || snapshot.pinIsDefault) && (
-        <div
-          role="status"
-          className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#78716c] bg-[#f1ede4] px-4 py-2.5 text-xs font-medium text-[#57534e]"
-        >
-          <span>
-            {state.mode === "local-preview"
-              ? "Mode Pratinjau Lokal (Supabase belum dihubungkan). Cocok untuk latihan lokal."
-              : "Terhubung ke Supabase Realtime."}
-          </span>
-          {snapshot.pinIsDefault && (
-            <span>PIN host masih default (3311). Ubah lewat HOST_PIN sebelum kelas.</span>
-          )}
-        </div>
-      )}
 
       {errorMsg && (
         <div
