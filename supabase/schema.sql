@@ -39,6 +39,11 @@ create table if not exists public.answers (
 
 create index if not exists idx_answers_session_q on public.answers (session_id, question_index);
 
+-- Izin akses tabel untuk Supabase PostgREST (wajib pada project Supabase baru)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.quiz_state to anon, authenticated;
+grant all on public.quiz_state, public.players, public.answers to service_role;
+
 -- Row Level Security: browser (anon) hanya boleh membaca quiz_state untuk sinyal Realtime.
 -- Semua tulis data dan penilaian dilakukan di server Next.js memakai service_role key.
 alter table public.quiz_state enable row level security;
@@ -49,7 +54,7 @@ drop policy if exists "anon_read_quiz_state" on public.quiz_state;
 create policy "anon_read_quiz_state"
   on public.quiz_state
   for select
-  to anon
+  to anon, authenticated
   using (true);
 
 -- Aktifkan Realtime agar semua HP langsung sinkron saat Host mengubah fase
